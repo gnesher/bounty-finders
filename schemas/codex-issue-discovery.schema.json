@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["decision", "summary", "issues"],
+  "properties": {
+    "decision": {
+      "type": "string",
+      "enum": ["candidate_issues", "no_findings"]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "title",
+          "summary",
+          "evidenceExcerpt",
+          "confidence",
+          "suspectedIssueType",
+          "cvssVector",
+          "cvssScore",
+          "reviewNotes"
+        ],
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidenceExcerpt": {
+            "type": ["string", "null"]
+          },
+          "confidence": {
+            "type": "string",
+            "enum": ["low", "medium", "high"]
+          },
+          "suspectedIssueType": {
+            "type": ["string", "null"]
+          },
+          "cvssVector": {
+            "type": ["string", "null"]
+          },
+          "cvssScore": {
+            "type": ["number", "null"]
+          },
+          "reviewNotes": {
+            "type": ["string", "null"]
+          }
+        }
+      }
+    }
+  }
+}

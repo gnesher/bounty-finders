@@ -1,0 +1,7 @@
+interface:
+  display_name: "Targeted Repo Scan"
+  short_description: "Run one repo through the full queue"
+  default_prompt: "Use $targeted-repo-scan to run a full queued scan for github.com/vercel/flags and tell me whether it ended with submit-ready findings, a clean result, or a blocked state."
+
+policy:
+  allow_implicit_invocation: true

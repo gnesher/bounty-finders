@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decision",
+    "confidence",
+    "summary",
+    "evidence",
+    "suspectedIssueType",
+    "cvssVector",
+    "cvssScore"
+  ],
+  "properties": {
+    "decision": {
+      "type": "string",
+      "enum": ["advance", "reject", "duplicate"]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "suspectedIssueType": {
+      "type": ["string", "null"]
+    },
+    "cvssVector": {
+      "type": ["string", "null"]
+    },
+    "cvssScore": {
+      "type": ["number", "null"]
+    }
+  }
+}

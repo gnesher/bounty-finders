@@ -1,0 +1,46 @@
+{
+  "name": "new-bug-bounty",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Queue-driven GitHub bug bounty discovery and audit workflow backed by SQLite.",
+  "engines": {
+    "node": ">=25.0.0"
+  },
+  "scripts": {
+    "scan": "node --experimental-strip-types src/cli.ts scan",
+    "worker:validate": "node --experimental-strip-types src/cli.ts worker validate",
+    "worker:audit": "node --experimental-strip-types src/cli.ts worker audit",
+    "worker:audit:valid": "node --experimental-strip-types src/cli.ts worker audit --entity-type=valid_repository --stage=issue_discovery",
+    "worker:audit:issues": "node --experimental-strip-types src/cli.ts worker audit --entity-type=possible_cvss_issue",
+    "worker:audit:triage": "node --experimental-strip-types src/cli.ts worker audit --entity-type=possible_cvss_issue --stage=triage",
+    "worker:audit:reproduce": "node --experimental-strip-types src/cli.ts worker audit --entity-type=possible_cvss_issue --stage=reproduce",
+    "worker:audit:verify": "node --experimental-strip-types src/cli.ts worker audit --entity-type=possible_cvss_issue --stage=verify",
+    "worker:repo-audit": "node --experimental-strip-types src/cli.ts worker repo-audit",
+    "worker:checkout": "node --experimental-strip-types src/cli.ts worker checkout",
+    "worker:inventory": "node --experimental-strip-types src/cli.ts worker inventory",
+    "worker:surface-plan": "node --experimental-strip-types src/cli.ts worker surface-plan",
+    "worker:surface": "node --experimental-strip-types src/cli.ts worker surface",
+    "worker:consolidate": "node --experimental-strip-types src/cli.ts worker consolidate",
+    "worker:validate-finding": "node --experimental-strip-types src/cli.ts worker validate-finding",
+    "worker:repro": "node --experimental-strip-types src/cli.ts worker repro",
+    "worker:scope-review": "node --experimental-strip-types src/cli.ts worker scope-review",
+    "worker:submission-prep": "node --experimental-strip-types src/cli.ts worker submission-prep",
+    "worker:codex": "node --experimental-strip-types src/cli.ts worker codex",
+    "worker:codex:validate": "node --experimental-strip-types src/cli.ts worker codex --job-type=repository_validation",
+    "worker:codex:valid": "node --experimental-strip-types src/cli.ts worker codex --job-type=issue_work --entity-type=valid_repository --stage=issue_discovery",
+    "worker:codex:issues": "node --experimental-strip-types src/cli.ts worker codex --job-type=issue_work --entity-type=possible_cvss_issue --stage=triage,reproduce,verify",
+    "web": "node --experimental-strip-types src/cli.ts web",
+    "db:migrate": "node --experimental-strip-types src/cli.ts db migrate",
+    "db:stats": "node --experimental-strip-types src/cli.ts db stats",
+    "db:import:bounty-finder": "node --experimental-strip-types src/cli.ts db import-bounty-finder",
+    "db:import:csvs": "node --experimental-strip-types src/cli.ts db import-csvs",
+    "agent:pull": "node --experimental-strip-types src/cli.ts agent-tasks pull",
+    "agent:complete": "node --experimental-strip-types src/cli.ts agent-tasks complete",
+    "test": "node --experimental-strip-types --test test/**/*.test.ts",
+    "gap-sast:redis": "bash scripts/gap-sast-redis.sh"
+  },
+  "dependencies": {
+    "cvss3": "^0.1.1"
+  }
+}

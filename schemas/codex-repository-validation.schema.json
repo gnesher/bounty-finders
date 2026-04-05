@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "decision",
+    "confidence",
+    "programName",
+    "programUrl",
+    "reportingUrl",
+    "contact",
+    "rewards",
+    "programType",
+    "scopeSummary",
+    "evidenceExcerpt",
+    "notes"
+  ],
+  "properties": {
+    "decision": {
+      "type": "string",
+      "enum": ["accept", "reject"]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["low", "medium", "high"]
+    },
+    "programName": {
+      "type": ["string", "null"]
+    },
+    "programUrl": {
+      "type": ["string", "null"]
+    },
+    "reportingUrl": {
+      "type": ["string", "null"]
+    },
+    "contact": {
+      "type": ["string", "null"]
+    },
+    "rewards": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "programType": {
+      "type": ["string", "null"],
+      "enum": ["bounty", "vdp", "hybrid", null]
+    },
+    "scopeSummary": {
+      "type": ["string", "null"]
+    },
+    "evidenceExcerpt": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}
